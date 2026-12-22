@@ -14,19 +14,34 @@ class App extends Component {
     };
 
     buttonClickHandler() {
-   
-   }
+        this.setState({ renderBall: true });
+    }
     renderBallOrButton() {
 		if (this.state.renderBall) {
 		    return <div className="ball" style={this.state.ballPosition}></div>
 		} else {
-		    return <button onClick={this.buttonClickHandler} >Start</button>
+		    return <button className="start" onClick={this.buttonClickHandler}>Start</button>
 		}
     }
 
     // bind ArrowRight keydown event
     componentDidMount() {
-      
+        this.handleKeyDown = (event) => {
+            if (event.keyCode === 39 || event.key === "ArrowRight") {
+                this.setState((prevState) => {
+                    const newPos = prevState.posi + 5;
+                    return {
+                        posi: newPos,
+                        ballPosition: { left: `${newPos}px` }
+                    };
+                });
+            }
+        };
+        document.addEventListener("keydown", this.handleKeyDown);
+    }
+
+    componentWillUnmount() {
+        document.removeEventListener("keydown", this.handleKeyDown);
     }
 
     render() {
